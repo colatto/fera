@@ -156,14 +156,14 @@ export function DialogLote({
 
   return (
     <Dialog open={aberto} onOpenChange={(v) => !v && aoFechar()}>
-      <DialogContent className="sm:max-w-2xl">
-        <DialogHeader>
+      <DialogContent className="flex flex-col max-h-[calc(100dvh-2rem)] sm:max-w-2xl">
+        <DialogHeader className="shrink-0">
           <DialogTitle>Confirmar recebimentos em lote</DialogTitle>
           <DialogDescription>
             Operação transacional: se qualquer item falhar, nenhum recebimento é aplicado.
           </DialogDescription>
         </DialogHeader>
-        <div className="flex flex-col gap-3">
+        <div className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-3">
           {selecionandoData || dataEmissao !== "" ? (
             <div className="flex flex-col gap-1">
               <Label className="text-xs">Data de emissão</Label>
