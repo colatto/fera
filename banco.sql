@@ -81,7 +81,6 @@ create index projeto_operadora_idx on public.projeto (operadora_id);
 create index projeto_tipo_idx on public.projeto (tipo_projeto_id);
 create index projeto_localizacao_idx on public.projeto (uf, cidade);
 create index projeto_envio_sem_oc_idx on public.projeto (data_envio) where ordem_compra_id is null and status <> 'CANCELADO';
-create unique index projeto_centro_custo_unico on public.projeto (centro_custo);
 create index evento_linha_tempo_idx on public.evento_projeto (projeto_id, realizado_em desc);
 create index recebimento_nota_idx on public.recebimento (nota_fiscal_id);
 
@@ -176,11 +175,7 @@ begin
   if v_status <> 'ENVIADO' then raise exception 'OC requer projeto enviado e ativo'; end if;
   perform 1 from public.ordem_compra where id=p_oc;
   if not found then raise exception 'OC inexistente'; end if;
-  begin
-    update public.projeto set ordem_compra_id=p_oc,centro_custo=v_centro,status='OC_REGISTRADA' where id=p_projeto;
-  exception
-    when unique_violation then raise exception 'Centro de custo já pertence a outro projeto';
-  end;
+  update public.projeto set ordem_compra_id=p_oc,centro_custo=v_centro,status='OC_REGISTRADA' where id=p_projeto;
   insert into public.evento_projeto(projeto_id,realizado_por,tipo,status_anterior,status_novo) values(p_projeto,auth.uid(),'ALTERACAO_STATUS','ENVIADO','OC_REGISTRADA');
 end; $$;
 create or replace function public.autorizar_faturamento(p_projeto bigint) returns void language plpgsql security definer set search_path = public, auth as $$

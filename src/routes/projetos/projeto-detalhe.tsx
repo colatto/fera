@@ -329,7 +329,7 @@ function DialogReverterOc({
         <DialogHeader>
           <DialogTitle>Cancelar vínculo de OC</DialogTitle>
           <DialogDescription>
-            A ordem de compra é desvinculada e o centro de custo fica livre para outros projetos. O projeto volta ao status Enviado e a data de envio é preservada. A OC permanece registrada e pode ser vinculada novamente.
+            A ordem de compra é desvinculada e o centro de custo é removido do projeto. O projeto volta ao status Enviado e a data de envio é preservada. A OC permanece registrada e pode ser vinculada novamente.
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
