@@ -16,6 +16,10 @@ context: |
 operations:
   apply:
     guidance:
-      - Confirmar que o MCP Supabase está conectado ao projeto remoto correto antes de qualquer alteração.
-      - Criar, alterar, implantar e validar recursos do Supabase somente pelo MCP Supabase.
-      - Não criar ambiente ou artefatos locais do Supabase; se o MCP não estiver disponível, reportar o bloqueio sem alternativa local.
+      - Confirmar que o MCP Supabase está conectado ao projeto remoto correto
+        antes de qualquer alteração.
+      - Criar, alterar, implantar e validar recursos do Supabase somente pelo
+        MCP Supabase.
+      - Não criar ambiente ou artefatos locais do Supabase; se o MCP não estiver
+        disponível, reportar o bloqueio sem alternativa local.
+skillsScope: project

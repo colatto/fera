@@ -26,3 +26,6 @@ npm-debug.log*
 # Sistema operacional
 .DS_Store
 .zcode/
+
+# Backups locais (podem conter dados sensíveis do banco e do Auth)
+backup/
