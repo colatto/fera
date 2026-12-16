@@ -207,11 +207,14 @@ export async function obterDocumentosAdm(projetoId: number): Promise<DocumentosA
 }
 
 // OCs registradas (ADM) — para vincular a um projeto enviado (spec fluxo-projetos).
+// Ordenadas por ordem de inclusão, da mais recente para a menos recente:
+// registrado_em desc com id desc como desempate determinístico (decisão D1).
 export async function listarOrdensCompra(): Promise<OrdemCompraAdm[]> {
   const { data, error } = await supabase
     .from("v_ordens_compra_administrativo")
     .select("*")
-    .order("data_oc", { ascending: false })
+    .order("registrado_em", { ascending: false })
+    .order("id", { ascending: false })
   if (error) throw error
   return (data ?? []) as OrdemCompraAdm[]
 }
